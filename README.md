@@ -1,105 +1,131 @@
 # Isaac Helper
 
-**Скачать:** [последняя версия](https://github.com/linygany1/isaac-helper/releases/latest) — архив `IsaacHelper_<версия>.zip`.
+**English** | [Русский](README.ru.md)
 
-```text
-ISAAC HELPER — предрелизная версия
-==================================
+This is an early version. The route tracker and the overlay are solid. The auto-dodge is an experiment: it is **not perfect**.
+It needs a lot of manual testing and fixing on real runs. If it fails you somewhere, send me the clip (see
+[Reporting auto-dodge mistakes](#reporting-auto-dodge-mistakes)) and I will try to fix it.
+**Use the auto-dodge at your own discretion.**
 
-Помощники для The Binding of Isaac: Repentance / Repentance+ (Steam, Windows):
+Three helpers for The Binding of Isaac: Repentance / Repentance+ (Steam, Windows):
 
-  1. Трекер ачивок и рута 100% — страница в браузере: какой шаг рута делать сейчас,
-     что осталось по каждому персонажу. Читает сохранение игры, в игру не вмешивается.
-  2. Оверлей (мод Isaac Helper Overlay) — входы в секретные комнаты, меченые камни,
-     лаз под камнем, сводка по этажу.
-  3. Помощник уклонения (мод Isaac Dodge Bridge + программа dodge_server.py) — показывает,
-     куда полетят снаряды и куда отойти; по желанию сам уводит персонажа из-под удара.
+1. **100% route tracker**: a page in your browser that shows which step of the 100% / Dead God route to do now and
+   what is left for each character. It reads your save file and never touches the game.
+2. **Overlay** (the Isaac Helper Overlay mod): secret room entrances, tinted rocks, the crawlspace under a rock,
+   and a summary of the floor.
+3. **Dodge helper** (the Isaac Dodge Bridge mod plus the `dodge_server.py` program): shows where projectiles will fly
+   and where to step. It can also move your character out of the way by itself (auto-dodge).
 
-Каждую часть можно выключить в файле настройки.ini.
+Every part can be switched off in `настройки.ini` (the settings file).
 
+## How much to trust it
 
-УСТАНОВКА (один раз на каждом ПК)
----------------------------------
-1. Поставь Python 3.8 или новее: https://www.python.org/downloads/
-   При установке отметь галочку «Add python.exe to PATH».
-2. Распакуй эту папку куда угодно (путь может быть любым, хоть с русскими буквами).
-3. Запусти «Установить.bat». Он сам:
-   - найдёт игру через Steam (на любом диске, в любой библиотеке Steam);
-   - скопирует моды в папку mods игры;
-   - поставит библиотеку numpy (нужна помощнику уклонения);
-   - соберёт из файлов игры на этом ПК данные анимаций врагов (dodge/anim_db.json, около минуты).
-   Если игра не нашлась — впиши её папку в настройки.ini (строка path = в разделе [game])
-   и запусти «Установить.bat» ещё раз.
+| Feature | Reliability |
+|---|---|
+| **Route tracker** | Works: achievements come straight from your save. The route itself is [Neonomi's Dead God route guide](https://docs.google.com/spreadsheets/d/1JIS6TO0zUq8P7eR6KB5GSSu8oUckTOLflxubcwtv_D4) (Google Sheets) |
+| **Overlay** (secret rooms, tinted rocks, floor summary) | Works: the data comes from the game itself |
+| **Dodge hints** (projectile paths, "step here", time to hit) | A good hint, but a prediction: bosses with new attacks can fool it. It learns attacks while you play |
+| **Auto-dodge** | **Experimental, not perfect.** It can steer you into a hit, a corner or a worse spot. Needs manual tests and fixes. Use it at your own discretion; hold Left Alt or press F7 to take control back |
 
+## Requirements
 
-КАК ИГРАТЬ
-----------
-Запускай игру через «Играть.bat» (а не через Steam): он обновит моды, откроет трекер,
-запустит Isaac и в этом же окне программу подсказок уклонения. Окно не закрывай, пока играешь.
+* Windows 10 or 11.
+* The Binding of Isaac: Rebirth with Repentance or Repentance+ on Steam.
+* Python 3.8 or newer from [python.org](https://www.python.org/downloads/). Tick "Add python.exe to PATH" when installing.
 
-Помощнику уклонения нужен запуск игры с параметром --luadebug (иначе моду недоступна связь
-с программой) — «Играть.bat» делает это сам. Важно: с --luadebug всем включённым модам
-доступны файлы и сеть, поэтому держи включёнными только моды, которым доверяешь.
-Если помощник уклонения выключен в настройках, игра запускается без --luadebug.
+## Install
 
-Трекер отдельно, без игры: «Открыть трекер.bat».
+1. Download `IsaacHelper_<version>.zip` from [Releases](https://github.com/linygany1/isaac-helper/releases/latest).
+2. Unpack it into any folder (not inside the game folder).
+3. Run `Установить.bat` (Install) once. It:
+   * finds the game through Steam (any drive, any Steam library);
+   * copies the two mods into the game's `mods` folder;
+   * installs the `numpy` library for the dodge helper;
+   * builds the enemy animation data (`dodge\anim_db.json`) from the game files on your PC (about a minute).
+     No game files are shipped in the archive.
 
+If the game is not found, put its folder (the one with `isaac-ng.exe`) into `настройки.ini`, line `path =` under `[game]`,
+and run `Установить.bat` again.
 
-ОБНОВЛЕНИЯ
-----------
-Переустанавливать ничего не нужно. «Играть.bat» при каждом запуске проверяет, нет ли новой версии,
-и ставит её сам (выключить — [update] auto = no в настройки.ini; вручную — «Обновить.bat»).
-Можно и по-старому: распаковать новый архив поверх старой папки.
-Твои настройки.ini, клипы и то, чему помощник научился (dodge/*.json), при обновлении не трогаются;
-моды в папке игры обновятся сами при следующем запуске «Играть.bat».
+## Run
 
+Start the game with `Играть.bat` (Play) instead of Steam. It updates the mods, opens the tracker page, starts Isaac and
+runs the dodge program in the same window. Keep that window open while you play.
 
-КЛАВИШИ В ИГРЕ
---------------
-Оверлей:
-  F6  — вкл/выкл надписи оверлея
-  F5  — открытие карты: выкл / секретные комнаты / все особые комнаты
-Помощник уклонения:
-  F8  — вкл/выкл подсказки
-  F7  — вкл/выкл автоуклонение
-  Левый Alt (зажать) — автоуклонение временно не вмешивается
-  F9  — показывать траектории всех снарядов
-  F10 — показывать путь врагов
-  F11 — сохранить клип последних 10 секунд (если подсказка ошиблась)
-Положение переключателей запоминается между запусками.
+The dodge helper needs the game to be started with `--luadebug`, otherwise the mod cannot talk to the program.
+`Играть.bat` does that for you. **Note:** with `--luadebug` every enabled mod can access files and the network, so keep
+only mods you trust enabled. If the dodge helper is off in the settings, the game starts without `--luadebug`.
 
+The tracker on its own, without the game: `Открыть трекер.bat` (Open tracker).
 
-НАСТРОЙКИ (настройки.ini)
--------------------------
-Открывается Блокнотом. Значения yes / no. После изменения перезапусти «Играть.bat».
+## Updates
 
-  [game]     path, saves     — свои пути к игре и сохранениям (обычно пусто = найти самому)
-  [dodge]    enabled         — помощник уклонения целиком (мод + программа)
-             auto_dodge      — разрешить автоуклонение (no — только подсказки)
-             hit_clips       — сам сохранять клип, когда персонажа задело
-             key_clips       — клип по F11
-             learn           — запоминать атаки врагов во время игры
-  [overlay]  enabled         — оверлей секретных комнат
-  [tracker]  open_on_start   — открывать трекер при запуске через «Играть.bat»
-             slot            — слот сохранения (пусто — последний, в котором играли)
-  [update]   auto            — ставить обновления самому при запуске
-Файл создаётся при первом запуске; новые пункты из обновлений дописываются в его конец сами.
+`Играть.bat` checks GitHub for a newer version on every start and installs it by itself before launching the game.
+Nothing needs to be reinstalled. Your `настройки.ini`, clips and everything the dodge helper has learned
+(`dodge\*.json`) are kept; the mods in the game folder are updated on the next start. The updater only contacts GitHub
+and sends nothing about you.
 
-Выключенный мод отключается так же, как в меню модов игры (файл disable.it в папке мода).
+* Turn it off: `[update] auto = no` in `настройки.ini`.
+* Update by hand: `Обновить.bat` (Update), or unpack a new archive over the old folder.
 
+## Keys in game
 
-ЕСЛИ ЧТО-ТО НЕ ТАК
-------------------
-«Dodge: start the game with --luadebug» в углу экрана — игра запущена не через «Играть.bat».
-«Dodge: waiting for dodge_server.py» — закрыто окно программы; запусти «Играть.bat» снова.
-Подсказка ошиблась — нажми F11 сразу после момента; клип ляжет в dodge/clips.
-Проверка автоуклонения на всех клипах — dodge/«Проверить клипы.bat».
+| Key | Action |
+|---|---|
+| F6 | Overlay: show or hide its text |
+| F5 | Overlay: map reveal off / secret rooms / all special rooms |
+| F8 | Dodge hints on or off |
+| F7 | Auto-dodge on or off |
+| Left Alt (hold) | Auto-dodge does not interfere while held |
+| F9 | Show the paths of all projectiles, not only dangerous ones |
+| F10 | Show predicted enemy paths |
+| F11 | Save a clip of the last 10 seconds (when a hint or the auto-dodge was wrong) |
 
+The switches are remembered between game sessions.
 
-ДАННЫЕ
-------
-Список ачивок и описания врагов собраны с вики bindingofisaacrebirth.wiki.gg (CC BY-SA 3.0).
-Файлы самой игры в этот архив не входят: всё, что нужно из них, «Установить.bat» берёт из
-игры, установленной на этом ПК.
+## Settings (`настройки.ini`)
 
-```
+Open it with Notepad. Values are `yes` / `no`. Restart `Играть.bat` after a change.
+
+| Section | Setting | What it does |
+|---|---|---|
+| `[game]` | `path`, `saves` | Your own game and save folders (empty = find them automatically) |
+| `[dodge]` | `enabled` | The whole dodge helper (mod and program) |
+| | `auto_dodge` | Allow the auto-dodge (`no` = hints only, F7 does nothing) |
+| | `hit_clips` | Save a clip automatically when you get hit |
+| | `key_clips` | Save a clip on F11 |
+| | `learn` | Learn enemy attacks while you play |
+| `[overlay]` | `enabled` | The secret room overlay |
+| `[tracker]` | `open_on_start` | Open the tracker when the game starts through `Играть.bat` |
+| | `slot` | Save slot 1-3 (empty = the one you played last) |
+| `[update]` | `auto` | Install updates automatically on start |
+
+The file is created on the first start; new settings from updates are added to its end automatically.
+A disabled mod is switched off the same way the game's mod menu does it (a `disable.it` file in the mod folder).
+
+## Reporting auto-dodge mistakes
+
+The auto-dodge gets better only from real mistakes. When it fails you:
+
+1. Right after the moment, press **F11**. A hit also saves a clip automatically (`_hit` in the file name).
+2. The clips are in `dodge\clips\` (small `.jsonl.gz` files). They hold only what the mod sees in the room:
+   positions of you, enemies and projectiles. Nothing about you or your PC.
+3. Open an [issue](https://github.com/linygany1/isaac-helper/issues) and attach the clip, with a line about what went
+   wrong (for example: "auto-dodge pushed me into the corner"). I will look into it and fix it in an update.
+
+`dodge\Проверить клипы.bat` (Check clips) replays all your clips through the dodge logic and shows how many hits the
+auto-dodge would avoid.
+
+## Troubleshooting
+
+* **"Dodge: start the game with --luadebug"** in the corner of the screen: the game was not started through `Играть.bat`.
+* **"Dodge: waiting for dodge_server.py"**: the program window was closed. Run `Играть.bat` again.
+* **The game was not found**: put its folder into `настройки.ini` (`path =` under `[game]`).
+* **The tracker cannot find the save**: put the folder with `rep+persistentgamedata1.dat` into `saves =`.
+
+## Credits
+
+* The 100% route: [Neonomi's Dead God route guide](https://docs.google.com/spreadsheets/d/1JIS6TO0zUq8P7eR6KB5GSSu8oUckTOLflxubcwtv_D4)
+  ([Russian version of the table](https://docs.google.com/spreadsheets/d/1bIBP86kXOFCPZaIqD9lyEsyCm70LgEXtqGL9zrvAjdA)).
+  The tracker follows its order of steps.
+* The achievement list and enemy descriptions: [The Binding of Isaac Wiki](https://bindingofisaacrebirth.wiki.gg) (CC BY-SA 3.0).
