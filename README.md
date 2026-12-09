@@ -76,6 +76,7 @@ and sends nothing about you.
 | F5 | Overlay: map reveal off / secret rooms / all special rooms |
 | F8 | Dodge hints on or off |
 | F7 | Auto-dodge on or off |
+| F4 | Auto-dodge settings window: turn options on or off and adjust how the auto-dodge behaves (arrows to choose, Enter to change). The game is not paused while it is open |
 | Left Alt (hold) | Auto-dodge does not interfere while held |
 | F9 | Show the paths of all projectiles, not only dangerous ones |
 | F10 | Show predicted enemy paths |
